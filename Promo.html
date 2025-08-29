@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo 2025 - Instituto FDR</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fefcf7;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #d4af37, #f5e6b0);
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #3a2e1f;
+    }
+
+    .main {
+      padding: 40px 20px;
+      text-align: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .main h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #8b7500;
+    }
+
+    .main p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      color: #4d432d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      width: 100%;
+      height: 300px;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .flip-card-front {
+      background: #fff;
+    }
+
+    .flip-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flip-card-back {
+      background: #fff;
+      color: #333;
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      background-color: #d4af37;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background-color: #b8972d;
+    }
+
+    .fixed-buttons {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 1000;
+    }
+
+    footer {
+      background-color: #f1ede3;
+      color: #666;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid #ddd;
+    }
+
+    @media (max-width: 600px) {
+      .main h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Promo 2025 - Informática Sección 1</h1>
+  </header>
+
+  <div class="main">
+    <h2>¡Nuestra Generación!</h2>
+    <p>
+      Con orgullo presentamos a la <strong>Promoción 2025</strong> del Instituto FDR,
+      estudiantes de la carrera de Informática Sección 1.  
+      Una generación de esfuerzo, amistad y grandes sueños por cumplir.
+    </p>
+
+    <div class="grid">
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 7.38.05 PM.jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“¡Lo logramos, tanto esfuerzo valió la pena!”</p>
+          </div>
+        </div>
+      </div>
+<!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 7.38.26 PM.jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Un capítulo cierra, pero la historia apenas comienza.”.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 7.37.55 PM (1).jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Hoy dejamos huellas, mañana dejamos legado.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 7.38.59 PM.jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Nos vamos, pero llevamos recuerdos para toda la vida.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 7.37.44 PM.jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“La meta no era llegar aquí, sino seguir creciendo.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.35 PM (1).jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>H“Todo sacrificio tuvo sentido al vernos con toga y birrete.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.35 PM (2).jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Este no es el final, es el inicio de nuestros sueños.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.35 PM (3).jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Hoy no decimos adiós, decimos hasta pronto.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.35 PM.jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Los mejores años fueron los que nos prepararon para este día.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.36 PM (1).jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Del salón a la vida real, estamos listos.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.36 PM (2).jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Aquí comienza la verdadera aventura.”</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Downloads\WhatsApp Image 2025-08-27 at 10.40.36 PM.jpeg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“Gracias a quienes creyeron en nosotros, hoy somos graduados.”</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Primera tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Desktop\promo.jpg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“No hay límites para quien ya venció su primer gran meta.”</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Segunda tarjeta -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="c:\Users\Scarleth\Desktop\promoo.jpg" alt="promo">
+          </div>
+          <div class="flip-card-back">
+            <p>“No hay límites para quien se atreve a aprender y a luchar por lo que ama. ¡El futuro es tuyo!”.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fixed-buttons">
+    <a href="Matriculate.html" class="btn">Atrás</a>
+    <a href="Pagina Principal.html" class="btn">Inicio</a>
+  </div>
+
+  <footer>
+    © 2025 Instituto FDR - Promoción 2025 Informática Sección 1
+  </footer>
+
+  <script>
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+    });
+  </script>
+
+</body>
+</html>

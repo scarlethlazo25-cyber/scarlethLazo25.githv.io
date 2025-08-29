@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrícula Digital - Franklin Delano Roosevelt</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fefcf7;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 30px;
+    }
+
+    .form-container {
+      background-color: #fff8e7;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #8b7500;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #3a2e1f;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    /* Botones con colores iguales a tu código anterior */
+    .btn {
+      background-color: #d4af37;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      padding: 12px 25px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      margin-right: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #b8972d;
+    }
+
+    .matriculas {
+      margin-top: 30px;
+      background: #f1ede3;
+      padding: 15px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .matriculas h3 {
+      margin-top: 0;
+      color: #8b7500;
+    }
+
+    .matriculas ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .matriculas li {
+      padding: 5px 0;
+      border-bottom: 1px solid #d4af37;
+    }
+
+    .nav-buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Matrícula Digital - Franklin Delano Roosevelt</h2>
+    <form id="matriculaForm">
+      <label for="nombre">Nombre Completo:</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+
+      <label for="dni">DNI / Identificación:</label>
+      <input type="text" id="dni" name="dni" placeholder="Número de identificación" required>
+
+      <label for="correo">Correo Electrónico:</label>
+      <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" placeholder="XXXXXXXXXX" required>
+
+      <label for="modalidad">Modalidad:</label>
+      <select id="modalidad" name="modalidad" required>
+        <option value="">-- Selecciona una modalidad --</option>
+
+        <optgroup label="Modalidades BTP (Presenciales)">
+          <option value="BTP informática">BTP informática</option>
+          <option value="BTP marítimo y portuario">BTP marítimo y portuario</option>
+          <option value="BTP consultaduría y finanzas">BTP consultaduría y finanzas</option>
+          <option value="BTP banca y finanzas">BTP banca y finanzas</option>
+          <option value="BTP robótica">BTP robótica</option>
+          <option value="BTP hotelera">BTP hotelera</option>
+          <option value="BTP ciencias y humanidades">BTP ciencias y humanidades</option>
+          <option value="BTP construcciones metálicas">BTP construcciones metálicas</option>
+          <option value="BTP administración de empresas">BTP administración de empresas</option>
+        </optgroup>
+
+        <optgroup label="Modalidades (ISEMED)">
+          <option value="Informática">Informática</option>
+          <option value="Salud y Nutrición Humanitaria">Salud y Nutrición Humanitaria</option>
+          <option value="Ciencias y Humanidades Acelerado">Ciencias y Humanidades Acelerado</option>
+          <option value="Administración de Empresas">Administración de Empresas</option>
+        </optgroup>
+      </select>
+
+      <label for="observaciones">Observaciones (opcional):</label>
+      <textarea id="observaciones" name="observaciones" rows="3" placeholder="Información adicional..."></textarea>
+
+      <input type="submit" class="btn" value="¡Matrículate!">
+    </form>
+
+    <div class="matriculas">
+      <h3>Usuarios Matriculados:</h3>
+      <ul id="listaMatriculas"></ul>
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="nav-buttons">
+      <a href="Contacto.html" class="btn">Atrás</a>
+      <a href="Promo.html" class="btn">Siguiente</a>
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('matriculaForm');
+    const lista = document.getElementById('listaMatriculas');
+
+    function cargarMatriculas() {
+      lista.innerHTML = '';
+      const matriculas = JSON.parse(localStorage.getItem('matriculas')) || [];
+      matriculas.forEach((m, index) => {
+        const li = document.createElement('li');
+        li.textContent = `${index+1}. ${m.nombre} - ${m.dni} - ${m.modalidad} - ${m.correo}`;
+        lista.appendChild(li);
+      });
+    }
+
+    cargarMatriculas();
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const matriculas = JSON.parse(localStorage.getItem('matriculas')) || [];
+
+      const nueva = {
+        nombre: document.getElementById('nombre').value,
+        dni: document.getElementById('dni').value,
+        correo: document.getElementById('correo').value,
+        telefono: document.getElementById('telefono').value,
+        modalidad: document.getElementById('modalidad').value,
+        observaciones: document.getElementById('observaciones').value
+      };
+
+      matriculas.push(nueva);
+      localStorage.setItem('matriculas', JSON.stringify(matriculas));
+      form.reset();
+      cargarMatriculas();
+      alert('¡Matrícula enviada correctamente!');
+    });
+  </script>
+
+</body>
+</html>
